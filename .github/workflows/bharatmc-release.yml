@@ -24,7 +24,7 @@ jobs:
       - name: Prepare Release Assets & Checksum
         id: rel
         run: |
-          JAR=$(find spigot/build/libs -name "packetevents-spigot-*.jar" ! -name "*-sources.jar" ! -name "*-javadoc.jar" | head -n 1)
+          JAR=$(find . -path "*/build/libs/packetevents-spigot-*.jar" ! -name "*-sources.jar" ! -name "*-javadoc.jar" | head -n 1)
           test -f "$JAR"
           sha256sum "$JAR" > "${JAR}.sha256"
           SHORT_SHA=$(git rev-parse --short HEAD)
